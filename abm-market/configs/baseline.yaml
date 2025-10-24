@@ -1,0 +1,33 @@
+seed: 42
+n_agents: 500
+steps: 50000
+dt_seconds: 1
+book:
+  tick_size: 0.01
+  max_depth_levels: 50
+  cancel_prob: 0.02
+agents:
+  order_size_mean: 100
+  order_size_std: 40
+  inv_limit: 1000
+  chartist:
+    fast_window: 20
+    slow_window: 80
+    aggressiveness: 0.6
+  fundamentalist:
+    kappa: 0.4          # mean-reversion strength
+    aggressiveness: 0.5
+switching:
+  tau: 300
+  temperature: 2.5      # lower = more deterministic
+  social_copy_prob: 0.02
+fundamental:
+  model: "ar1"
+  mu: 0.0
+  phi: 0.98
+  sigma: 0.005
+microstructure:
+  base_spread: 0.02
+  mm_enabled: true
+output:
+  save_every: 100
